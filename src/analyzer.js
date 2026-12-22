@@ -17,6 +17,7 @@
 const { patterns, wordCount } = require('./patterns');
 const { computeStats, computeUniformityScore } = require('./stats');
 const { prepareText } = require('./preprocess');
+const wpSyncMeta = require('./wp-sync-meta.json');
 
 // ─── Category Labels ────────────────────────────────────
 
@@ -40,6 +41,7 @@ const RELIABILITY_RECOMMENDED_WORDS = 150;
  *   - verbose {boolean}     Show all matches (not just top 5 per pattern)
  *   - patternsToCheck {number[]}  Only run specific pattern IDs
  *   - includeStats {boolean}  Include full text statistics (default: true)
+ *   - includeHistorical {boolean}  Include WP:AISIGNS historical indicators (default: true)
  *   - ignoreCode {boolean}  Ignore fenced/inline code snippets before analysis
  *   - ignoreQuotes {boolean}  Ignore quoted blocks before analysis
  *   - config {object}       Custom config overrides
@@ -50,6 +52,7 @@ function analyze(text, opts = {}) {
     verbose = false,
     patternsToCheck = null,
     includeStats = true,
+    includeHistorical = true,
     ignoreCode = false,
     ignoreQuotes = false,
   } = opts;
@@ -79,7 +82,9 @@ function analyze(text, opts = {}) {
 
   const activePatterns = patternsToCheck
     ? patterns.filter((p) => patternsToCheck.includes(p.id))
-    : patterns;
+    : includeHistorical
+      ? patterns
+      : patterns.filter((p) => !p.historical);
 
   for (const pattern of activePatterns) {
     const matches = pattern.detect(trimmed);
@@ -90,6 +95,8 @@ function analyze(text, opts = {}) {
         category: pattern.category,
         description: pattern.description,
         weight: pattern.weight,
+        historical: Boolean(pattern.historical),
+        wpEra: pattern.wpEra || null,
         matchCount: matches.length,
         matches: verbose ? matches : matches.slice(0, 5),
         truncated: !verbose && matches.length > 5,
@@ -137,6 +144,12 @@ function analyze(text, opts = {}) {
     stats,
     categories,
     findings,
+    wpSync: {
+      page: wpSyncMeta.page,
+      revid: wpSyncMeta.revid,
+      timestamp: wpSyncMeta.timestamp,
+      syncedAt: wpSyncMeta.syncedAt,
+    },
     summary: buildSummary(compositeScore, totalMatches, findings, words, stats, reliability),
   };
 }

@@ -368,8 +368,11 @@ const patterns = [
     id: 4,
     name: 'Promotional language',
     category: 'content',
-    description: 'Ad-copy language that sounds like a tourism brochure or press release.',
+    description:
+      'Ad-copy language that sounds like a tourism brochure or press release. Listed under WP:AISIGNS Historical indicators (2023–2025).',
     weight: 3,
+    historical: true,
+    wpEra: '2023-2025',
     detect(text) {
       const results = [];
       for (const regex of PROMOTIONAL_WORDS) {
@@ -504,12 +507,15 @@ const patterns = [
     name: 'Negative parallelisms',
     category: 'language',
     description:
-      '"It\'s not just X, it\'s Y" or "Not only X but Y" constructions — overused by LLMs.',
+      '"It\'s not just X, it\'s Y", "Not only X but Y", "Not X, but Y", and "Y rather than X" constructions — overused by LLMs.',
     weight: 3,
     detect(text) {
       const negParallel =
         /\b(it'?s|this is) not (just|merely|only|simply) .{3,60}(,|;|—)\s*(it'?s|this is|but)\b/gi;
       const notOnly = /\bnot only .{3,60} but (also )?\b/gi;
+      const notXButY =
+        /\bnot\s+(?:just\s+|merely\s+)?[a-z][a-z\s'-]{2,40},\s+but\s+(?:rather\s+)?[a-z][a-z\s'-]{2,40}\b/gi;
+      const yRatherThanX = /\b[a-z][a-z\s'-]{2,35}\s+rather than\s+[a-z][a-z\s'-]{2,35}\b/gi;
       return [
         ...findMatches(
           text,
@@ -522,6 +528,18 @@ const patterns = [
           notOnly,
           'Simplify. Remove the "not only...but also" frame.',
           'medium',
+        ),
+        ...findMatches(
+          text,
+          notXButY,
+          'Check whether the "not X, but Y" contrast is necessary; state Y directly when clearer.',
+          'low',
+        ),
+        ...findMatches(
+          text,
+          yRatherThanX,
+          'Frequent "Y rather than X" framing can sound formulaic (WP:AISIGNS 3.4.3). Consider stating the choice plainly.',
+          'low',
         ),
       ];
     },
@@ -590,8 +608,10 @@ const patterns = [
     name: 'Synonym cycling',
     category: 'language',
     description:
-      'Referring to the same thing by different names in consecutive sentences to avoid repetition.',
+      'Referring to the same thing by different names in consecutive sentences to avoid repetition. Listed under WP:AISIGNS Historical indicators.',
     weight: 2,
+    historical: true,
+    wpEra: 'legacy',
     detect(text) {
       const synonymSets = [
         ['protagonist', 'main character', 'central figure', 'hero', 'lead character', 'lead'],
@@ -671,8 +691,11 @@ const patterns = [
     id: 13,
     name: 'Em dash overuse',
     category: 'style',
-    description: 'LLMs overuse em dashes (—) as a crutch for punchy writing.',
+    description:
+      'LLMs historically overused em dashes (—) as a crutch for punchy writing. Moved to WP:AISIGNS Historical indicators (2022–September 2026).',
     weight: 2,
+    historical: true,
+    wpEra: '2022-2026-09',
     detect(text) {
       const emDashes = text.match(/—/g) || [];
       const words = wordCount(text);
@@ -830,8 +853,11 @@ const patterns = [
     id: 20,
     name: 'Cutoff disclaimers',
     category: 'communication',
-    description: 'AI knowledge-cutoff disclaimers left in text.',
+    description:
+      'AI knowledge-cutoff disclaimers left in text. Listed under WP:AISIGNS Historical indicators (2022–2023).',
     weight: 4,
+    historical: true,
+    wpEra: '2022-2023',
     detect(text) {
       return scanPhrases(
         text,
@@ -1148,6 +1174,40 @@ const patterns = [
       return results.map((result) => ({ ...result, confidence }));
     },
   },
+
+  // ─── NEW PATTERNS (humanizer-v2 / 2026 WP:AISIGNS) ──────
+
+  {
+    id: 31,
+    name: 'Flat punctuation profile',
+    category: 'style',
+    description:
+      'Longer prose that avoids semicolons and parentheses entirely while maintaining uniform sentence structure — a subtle 2026 LLM tell after models stopped overusing em dashes.',
+    weight: 1,
+    detect(text) {
+      const words = wordCount(text);
+      const sentences = text.split(/[.!?]+/).filter((s) => s.trim().length > 0);
+      if (words < 150 || sentences.length < 6) return [];
+
+      const hasSemicolon = text.includes(';');
+      const hasParens = /\([^)]{2,}\)/.test(text);
+      const hasEmDash = text.includes('—');
+      if (!hasSemicolon && !hasParens && !hasEmDash) {
+        return [
+          {
+            match: `0 semicolons, 0 parentheticals, 0 em dashes in ${words} words (${sentences.length} sentences)`,
+            index: 0,
+            line: 1,
+            column: 1,
+            suggestion:
+              'Punctuation profile is unusually flat. Natural long-form writing occasionally uses parentheses, semicolons, or varied clause breaks.',
+            confidence: 'low',
+          },
+        ];
+      }
+      return [];
+    },
+  },
 ];
 
 // ─── Pattern Registry ────────────────────────────────────
@@ -1199,6 +1259,11 @@ class PatternRegistry {
     return [...builtIn, ...(this._customWords[`tier${tier}`] || [])];
   }
 
+  /** Get patterns, optionally excluding historical indicators. */
+  active({ includeHistorical = true } = {}) {
+    return includeHistorical ? this._patterns : this._patterns.filter((p) => !p.historical);
+  }
+
   /** List all pattern IDs and names. */
   list() {
     return this._patterns.map((p) => ({
@@ -1206,6 +1271,8 @@ class PatternRegistry {
       name: p.name,
       category: p.category,
       weight: p.weight,
+      historical: Boolean(p.historical),
+      wpEra: p.wpEra || null,
     }));
   }
 

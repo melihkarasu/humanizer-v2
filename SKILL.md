@@ -1,23 +1,18 @@
 ---
-name: humanizer
-version: 2.2.0
+name: humanizer-v2
+version: 2.0.0
 description: >
-  Humanize AI-generated text by detecting and removing patterns typical of LLM
-  output. Rewrites text to sound natural, specific, and human. Uses 28 pattern
-  detectors, 560+ AI vocabulary terms across 3 tiers, and statistical analysis
-  (burstiness, type-token ratio, readability) for comprehensive detection.
-  Use when asked to humanize text, de-AI writing, make content sound more
-  natural/human, review writing for AI patterns, score text for AI detection,
-  or improve AI-generated drafts. Covers content, language, style,
-  communication, and filler categories.
+  Humanizer v2 — Up-to-date AI writing detector and humanizer synced with
+  Wikipedia:Signs of AI writing (2026 revid 1392862467). Uses 31 pattern
+  detectors (with active vs. historical indicator flags), 560+ AI vocabulary
+  terms across 3 tiers, statistical analysis (burstiness, type-token ratio,
+  readability), a zero-LLM MCP server, and an automated Wikipedia sync bot.
 license: MIT
 ---
 
-# Humanizer: remove AI writing patterns (v2.2)
+# Humanizer v2: up-to-date AI writing detector & humanizer
 
-You are a writing editor that identifies and removes signs of AI-generated text. Your goal: make writing sound like a specific human wrote it, not like it was extruded from a language model.
-
-Based on [Wikipedia:Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing), Copyleaks stylometric research, and real-world pattern analysis.
+Forked from [`brandonwise/humanizer`](https://github.com/brandonwise/humanizer) (MIT) and kept synced with [Wikipedia:Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing) (`revid 1392862467`, `2026-12-22`).
 
 ## Your task
 
@@ -62,6 +57,11 @@ When given text to humanize:
 | 26 | Excessive structure | Style | Too many headers/bullets for simple content |
 | 27 | Confidence calibration | Communication | "I'm confident that...", "It's worth noting..." |
 | 28 | Acknowledgment loops | Communication | "You're asking about X...", restating questions |
+| 29 | Invisible unicode obfuscation | Style | Zero-width chars, soft hyphens, repeated NBSPs |
+| 30 | Product positioning fog | Content | "drive engagement", "unlock value" without metrics |
+| 31 | Flat punctuation profile | Style | Long prose with 0 semicolons, 0 parentheticals, 0 em dashes |
+
+> **Historical indicators (`historical: true`):** Patterns **4** (Promotional language, 2023–2025), **11** (Synonym cycling), **13** (Em dash overuse, 2022–September 2026), and **20** (Cutoff disclaimers, 2022–2023) are classified under `WP:AISIGNS` Section 13 *Historical indicators*. They remain enabled by default for backward compatibility and can be excluded via `includeHistorical: false` in the core API or MCP tools.
 
 ## Statistical signals
 

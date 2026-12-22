@@ -11,15 +11,20 @@ import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js'
 import { CallToolRequestSchema, ListToolsRequestSchema } from '@modelcontextprotocol/sdk/types.js';
 
 // Import humanizer modules
+import { createRequire } from 'node:module';
 import { analyze, score } from '../src/analyzer.js';
 import { humanize } from '../src/humanizer.js';
+import { patterns } from '../src/patterns.js';
 import { computeStats } from '../src/stats.js';
 import { formatHumanizeOutput } from './format.js';
 
+const require = createRequire(import.meta.url);
+const wpSyncMeta = require('../src/wp-sync-meta.json');
+
 const server = new Server(
   {
-    name: 'humanizer',
-    version: '2.1.0',
+    name: 'humanizer-v2',
+    version: '2.0.0',
   },
   {
     capabilities: {
@@ -43,6 +48,11 @@ server.setRequestHandler(ListToolsRequestSchema, async () => {
               type: 'string',
               description: 'Text to analyze for AI patterns',
             },
+            includeHistorical: {
+              type: 'boolean',
+              description: 'Include WP:AISIGNS historical indicators such as em dashes (default: true)',
+              default: true,
+            },
           },
           required: ['text'],
         },
@@ -62,6 +72,11 @@ server.setRequestHandler(ListToolsRequestSchema, async () => {
               type: 'boolean',
               description: 'Include all pattern matches (default: false)',
               default: false,
+            },
+            includeHistorical: {
+              type: 'boolean',
+              description: 'Include WP:AISIGNS historical indicators (default: true)',
+              default: true,
             },
           },
           required: ['text'],
@@ -102,6 +117,15 @@ server.setRequestHandler(ListToolsRequestSchema, async () => {
           required: ['text'],
         },
       },
+      {
+        name: 'rules_status',
+        description:
+          'Return the synced Wikipedia:Signs of AI writing revision metadata, active vs historical rule counts, and runtime mode (zero-LLM deterministic).',
+        inputSchema: {
+          type: 'object',
+          properties: {},
+        },
+      },
     ],
   };
 });
@@ -113,7 +137,9 @@ server.setRequestHandler(CallToolRequestSchema, async (request) => {
   try {
     switch (name) {
       case 'score': {
-        const s = score(args.text);
+        const s = score(args.text, {
+          includeHistorical: args.includeHistorical !== false,
+        });
         const badge = s <= 25 ? '🟢' : s <= 50 ? '🟡' : s <= 75 ? '🟠' : '🔴';
         return {
           content: [
@@ -137,6 +163,7 @@ server.setRequestHandler(CallToolRequestSchema, async (request) => {
         const result = analyze(args.text, {
           verbose: args.verbose || false,
           includeStats: true,
+          includeHistorical: args.includeHistorical !== false,
         });
 
         let output = '## AI Analysis\n\n';
@@ -147,8 +174,8 @@ server.setRequestHandler(CallToolRequestSchema, async (request) => {
         if (result.categories) {
           output += '### Category Breakdown\n';
           for (const [cat, data] of Object.entries(result.categories)) {
-            if (data.count > 0) {
-              output += `- **${cat}:** ${data.count} issues\n`;
+            if (data.matches > 0) {
+              output += `- **${cat}:** ${data.matches} issues\n`;
             }
           }
           output += '\n';
@@ -164,7 +191,8 @@ server.setRequestHandler(CallToolRequestSchema, async (request) => {
         if (args.verbose && result.findings?.length > 0) {
           output += '\n### Pattern Matches\n';
           for (const f of result.findings.slice(0, 10)) {
-            output += `- **${f.pattern}:** "${f.match}" (weight: ${f.weight})\n`;
+            const tag = f.historical ? ' [historical]' : '';
+            output += `- **${f.patternName}${tag}:** ×${f.matchCount} (weight: ${f.weight})\n`;
           }
           if (result.findings.length > 10) {
             output += `\n...and ${result.findings.length - 10} more\n`;
@@ -194,6 +222,38 @@ server.setRequestHandler(CallToolRequestSchema, async (request) => {
         output += `| Flesch-Kincaid | ${stats.fleschKincaid?.toFixed(1) || 'N/A'} | varies | 8-12 |\n`;
 
         return { content: [{ type: 'text', text: output }] };
+      }
+
+      case 'rules_status': {
+        const historical = patterns.filter((p) => p.historical);
+        const active = patterns.filter((p) => !p.historical);
+        const status = {
+          engine: 'humanizer-v2',
+          version: '2.0.0',
+          requiresLlm: false,
+          mode: 'deterministic (local Node.js)',
+          wikipediaSync: {
+            page: wpSyncMeta.page,
+            url: wpSyncMeta.url,
+            revid: wpSyncMeta.revid,
+            timestamp: wpSyncMeta.timestamp,
+            syncedAt: wpSyncMeta.syncedAt,
+            sectionCount: wpSyncMeta.sections?.length || 0,
+          },
+          patterns: {
+            total: patterns.length,
+            active: active.length,
+            historical: historical.length,
+            historicalList: historical.map((p) => ({
+              id: p.id,
+              name: p.name,
+              wpEra: p.wpEra || 'legacy',
+            })),
+          },
+        };
+        return {
+          content: [{ type: 'text', text: JSON.stringify(status, null, 2) }],
+        };
       }
 
       default:

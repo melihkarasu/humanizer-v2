@@ -1,29 +1,58 @@
-# humanizer
+# humanizer-v2
 
 ![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)
-![Tests](https://img.shields.io/badge/tests-168%20passing-brightgreen)
+![Tests](https://img.shields.io/badge/tests-177%20passing-brightgreen)
 ![Node >= 18](https://img.shields.io/badge/node-%3E%3D18-brightgreen)
+![WP:AISIGNS](https://img.shields.io/badge/WP%3AAISIGNS-revid%201392862467-blue)
 
-Detect and remove signs of AI-generated writing. Makes text sound natural and human.
+Up-to-date AI writing detector and humanizer in one repository: **Core + CLI + Zero-LLM MCP Server + Agent Skill + Automated Wikipedia Sync Bot**.
 
-An [OpenClaw](https://github.com/nichochar/openclaw) skill and standalone CLI tool that scans text for **30 AI writing patterns** using **500+ vocabulary terms** and **statistical text analysis** (burstiness, type-token ratio, readability metrics) — then provides actionable suggestions to fix them.
+Forked from [`brandonwise/humanizer`](https://github.com/brandonwise/humanizer) (MIT License) and actively synced with [Wikipedia:Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing) (`revid 1392862467`, `2026-12-22`), [Copyleaks stylistic fingerprint research](https://arxiv.org/abs/2503.01659), and [blader/humanizer](https://github.com/blader/humanizer).
 
-Based on [Wikipedia:Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing), [Copyleaks stylistic fingerprint research](https://arxiv.org/abs/2503.01659), and [blader/humanizer](https://github.com/blader/humanizer).
+## What's new in humanizer-v2
+
+- **Wikipedia `WP:AISIGNS` sync metadata (`src/wp-sync-meta.json`):** Tracks the exact synced Wikipedia `revid`, timestamp, and 81 section titles.
+- **Historical vs. active indicators:** Patterns moved to `WP:AISIGNS` Section 13 (*Historical indicators*) — **#4 Promotional language (2023–2025)**, **#11 Synonym cycling**, **#13 Em dash overuse (2022–September 2026)**, and **#20 Cutoff disclaimers (2022–2023)** — are tagged `historical: true` with `wpEra`. They remain enabled by default and can be excluded via `includeHistorical: false` in `analyze()`, `score()`, and MCP tools.
+- **Updated 2026 patterns:** Expanded **#9 Negative parallelisms** (`not X, but Y` and `Y rather than X`) and added **#31 Flat punctuation profile** (long prose avoiding semicolons, parentheses, and em dashes).
+- **Zero-LLM MCP Server (`mcp-server/`):** Deterministic local Node.js MCP server (no external API key or extra LLM cost) with `score`, `analyze`, `humanize`, `stats`, and `rules_status` tools.
+- **Automated Wikipedia Sync Bot:** Weekly GitHub Actions workflow (`.github/workflows/wp-sync-check.yml`) running `scripts/check-wp-sync.js` to open or update a `wp-sync` issue whenever `Wikipedia:Signs_of_AI_writing` changes.
 
 ## Install
 
-### As an OpenClaw skill
+### As an Agent Skill (Antigravity / OpenClaw / Claude Code)
 
 ```bash
-git clone https://github.com/brandonwise/humanizer.git
-cp humanizer/SKILL.md ~/.config/openclaw/skills/humanizer.md
+git clone https://github.com/melihkarasu/humanizer-v2.git
+cp humanizer-v2/SKILL.md ~/.config/openclaw/skills/humanizer-v2.md
+```
+
+### As a Zero-LLM MCP Server
+
+No API key or external LLM is required — the MCP server runs deterministically and returns structured findings to the host agent, which handles the rewriting.
+
+```bash
+git clone https://github.com/melihkarasu/humanizer-v2.git
+cd humanizer-v2 && npm install && cd mcp-server && npm install
+```
+
+Add to your MCP config (Claude Desktop, Cursor, Antigravity, etc.):
+
+```json
+{
+  "mcpServers": {
+    "humanizer-v2": {
+      "command": "node",
+      "args": ["/path/to/humanizer-v2/mcp-server/index.js"]
+    }
+  }
+}
 ```
 
 ### As a standalone CLI tool
 
 ```bash
-git clone https://github.com/brandonwise/humanizer.git
-cd humanizer
+git clone https://github.com/melihkarasu/humanizer-v2.git
+cd humanizer-v2
 npm install
 
 # Score some text
@@ -34,6 +63,9 @@ node src/cli.js analyze -f your-draft.md
 
 # Humanize with auto-fixes
 node src/cli.js humanize --autofix -f article.txt
+
+# Check Wikipedia WP:AISIGNS for updates
+npm run wp:check
 ```
 
 ### Global install

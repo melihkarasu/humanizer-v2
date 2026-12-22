@@ -1,0 +1,416 @@
+{
+  "page": "Wikipedia:Signs_of_AI_writing",
+  "url": "https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing",
+  "revid": 1392862467,
+  "parentid": 1392723742,
+  "timestamp": "2026-12-22T17:11:12Z",
+  "comment": "/* Undue emphasis on significance, legacy, and broader trends */ tagged this subsection as outdated",
+  "syncedAt": "2026-12-22T21:53:17.825Z",
+  "sections": [
+    {
+      "number": "1",
+      "level": 2,
+      "line": "Caveats"
+    },
+    {
+      "number": "1.1",
+      "level": 3,
+      "line": "AI detection tools"
+    },
+    {
+      "number": "1.2",
+      "level": 3,
+      "line": "Your detection ability"
+    },
+    {
+      "number": "2",
+      "level": 2,
+      "line": "Content"
+    },
+    {
+      "number": "2.1",
+      "level": 3,
+      "line": "Undue emphasis on significance, legacy, and broader trends"
+    },
+    {
+      "number": "2.1.1",
+      "level": 4,
+      "line": "Claims that a topic has influenced discussions about related topics"
+    },
+    {
+      "number": "2.2",
+      "level": 3,
+      "line": "Undue emphasis on notability, attribution, and media coverage"
+    },
+    {
+      "number": "2.2.1",
+      "level": 4,
+      "line": "Undue emphasis on identification by primary or tertiary sources"
+    },
+    {
+      "number": "2.2.2",
+      "level": 4,
+      "line": "Undue emphasis on online presence"
+    },
+    {
+      "number": "2.3",
+      "level": 3,
+      "line": "Superficial analyses"
+    },
+    {
+      "number": "2.4",
+      "level": 3,
+      "line": "Vague expression of connection or association"
+    },
+    {
+      "number": "2.5",
+      "level": 3,
+      "line": "Vague attributions and overgeneralization of opinions"
+    },
+    {
+      "number": "2.6",
+      "level": 3,
+      "line": "Outline-like conclusions about challenges and future prospects"
+    },
+    {
+      "number": "2.7",
+      "level": 3,
+      "line": "\"Awards and recognition\" section"
+    },
+    {
+      "number": "3",
+      "level": 2,
+      "line": "Language and grammar"
+    },
+    {
+      "number": "3.1",
+      "level": 3,
+      "line": "High density of \"AI vocabulary\" words"
+    },
+    {
+      "number": "3.2",
+      "level": 3,
+      "line": "Avoidance of basic copulatives (\"is\"/\"are\" phrases)"
+    },
+    {
+      "number": "3.3",
+      "level": 3,
+      "line": "Avoidance of penguin comparisons"
+    },
+    {
+      "number": "3.4",
+      "level": 3,
+      "line": "Negative parallelisms"
+    },
+    {
+      "number": "3.4.1",
+      "level": 4,
+      "line": "Not just X, but also Y"
+    },
+    {
+      "number": "3.4.2",
+      "level": 4,
+      "line": "Not X, but Y"
+    },
+    {
+      "number": "3.4.3",
+      "level": 4,
+      "line": "Y rather than X"
+    },
+    {
+      "number": "3.5",
+      "level": 3,
+      "line": "Leads treating Wikipedia lists or broad article titles as proper nouns"
+    },
+    {
+      "number": "3.6",
+      "level": 3,
+      "line": "Rule of three"
+    },
+    {
+      "number": "4",
+      "level": 2,
+      "line": "Style"
+    },
+    {
+      "number": "5",
+      "level": 2,
+      "line": "Communication intended for the user"
+    },
+    {
+      "number": "5.1",
+      "level": 3,
+      "line": "Collaborative communication"
+    },
+    {
+      "number": "5.2",
+      "level": 3,
+      "line": "Hedging disclaimers about source availability and recommended usage"
+    },
+    {
+      "number": "5.2.1",
+      "level": 4,
+      "line": "Mid-2026–present"
+    },
+    {
+      "number": "5.2.2",
+      "level": 4,
+      "line": "2024–2025"
+    },
+    {
+      "number": "5.2.3",
+      "level": 4,
+      "line": "2023–2024"
+    },
+    {
+      "number": "5.3",
+      "level": 3,
+      "line": "Phrasal templates and placeholder text"
+    },
+    {
+      "number": "5.3.1",
+      "level": 4,
+      "line": "Date placeholders"
+    },
+    {
+      "number": "5.3.2",
+      "level": 4,
+      "line": "URL placeholders"
+    },
+    {
+      "number": "5.4",
+      "level": 3,
+      "line": "Editing instructions/annotations in HTML comments"
+    },
+    {
+      "number": "6",
+      "level": 2,
+      "line": "Markup irregularities"
+    },
+    {
+      "number": "7",
+      "level": 2,
+      "line": "Citations"
+    },
+    {
+      "number": "7.1",
+      "level": 3,
+      "line": "Broken external links"
+    },
+    {
+      "number": "7.2",
+      "level": 3,
+      "line": "Complete citations with incomplete links"
+    },
+    {
+      "number": "7.3",
+      "level": 3,
+      "line": "Invalid DOI and ISBNs"
+    },
+    {
+      "number": "7.4",
+      "level": 3,
+      "line": "DOIs that lead to unrelated articles"
+    },
+    {
+      "number": "7.5",
+      "level": 3,
+      "line": "Book citations without page numbers or URLs"
+    },
+    {
+      "number": "7.6",
+      "level": 3,
+      "line": "Incorrect or unconventional use of references"
+    },
+    {
+      "number": "7.7",
+      "level": 3,
+      "line": "utm_source="
+    },
+    {
+      "number": "7.7.1",
+      "level": 4,
+      "line": "Links to searches"
+    },
+    {
+      "number": "7.8",
+      "level": 3,
+      "line": "Named references declared in references section but unused in article body"
+    },
+    {
+      "number": "8",
+      "level": 2,
+      "line": "Comment-specific indicators"
+    },
+    {
+      "number": "9",
+      "level": 2,
+      "line": "Edit summaries"
+    },
+    {
+      "number": "9.1",
+      "level": 3,
+      "line": "General examples"
+    },
+    {
+      "number": "9.2",
+      "level": 3,
+      "line": "Canned assurance of adherence to Wikipedia policies and guidelines"
+    },
+    {
+      "number": "9.3",
+      "level": 3,
+      "line": "Specific mentions of \"preserved\" or \"retained\" information, \"avoided\" mistakes, and other procedural statements"
+    },
+    {
+      "number": "9.4",
+      "level": 3,
+      "line": "Overemphasis on presence/reliability of citations"
+    },
+    {
+      "number": "9.5",
+      "level": 3,
+      "line": "Overemphasis on parameter/template names and markup idiosyncracies"
+    },
+    {
+      "number": "9.6",
+      "level": 3,
+      "line": "Reference to AfC review"
+    },
+    {
+      "number": "10",
+      "level": 2,
+      "line": "Miscellaneous"
+    },
+    {
+      "number": "10.1",
+      "level": 3,
+      "line": "Pronounced shift in writing style"
+    },
+    {
+      "number": "10.2",
+      "level": 3,
+      "line": "\"Submission statements\" in AfC drafts"
+    },
+    {
+      "number": "10.3",
+      "level": 3,
+      "line": "Pre-placed maintenance templates"
+    },
+    {
+      "number": "10.4",
+      "level": 3,
+      "line": "Canned user pages"
+    },
+    {
+      "number": "10.5",
+      "level": 3,
+      "line": "Permissions gaming"
+    },
+    {
+      "number": "10.6",
+      "level": 3,
+      "line": "Differences between LLMs"
+    },
+    {
+      "number": "10.7",
+      "level": 3,
+      "line": "Biases in content"
+    },
+    {
+      "number": "11",
+      "level": 2,
+      "line": "Signs of human writing"
+    },
+    {
+      "number": "11.1",
+      "level": 3,
+      "line": "Age of text relative to ChatGPT launch"
+    },
+    {
+      "number": "11.2",
+      "level": 3,
+      "line": "Ability to explain one's own editorial choices"
+    },
+    {
+      "number": "11.3",
+      "level": 3,
+      "line": "Syntax"
+    },
+    {
+      "number": "12",
+      "level": 2,
+      "line": "Ineffective indicators"
+    },
+    {
+      "number": "13",
+      "level": 2,
+      "line": "Historical indicators"
+    },
+    {
+      "number": "13.1",
+      "level": 3,
+      "line": "Promotional and advertisement-like language (2023–2025)"
+    },
+    {
+      "number": "13.2",
+      "level": 3,
+      "line": "Statements about knowledge cutoffs (2022–2023)"
+    },
+    {
+      "number": "13.3",
+      "level": 3,
+      "line": "Section summaries"
+    },
+    {
+      "number": "13.4",
+      "level": 3,
+      "line": "Prompt refusal"
+    },
+    {
+      "number": "13.5",
+      "level": 3,
+      "line": "Overuse of em dashes (2022–September 2026)"
+    },
+    {
+      "number": "13.6",
+      "level": 3,
+      "line": "Abrupt cut offs"
+    },
+    {
+      "number": "13.7",
+      "level": 3,
+      "line": "Outdated <i>access-date</i> parameters"
+    },
+    {
+      "number": "13.8",
+      "level": 3,
+      "line": "Lexical diversity/elegant variation"
+    },
+    {
+      "number": "14",
+      "level": 2,
+      "line": "See also"
+    },
+    {
+      "number": "15",
+      "level": 2,
+      "line": "Notes"
+    },
+    {
+      "number": "16",
+      "level": 2,
+      "line": "References"
+    },
+    {
+      "number": "17",
+      "level": 2,
+      "line": "Further reading"
+    },
+    {
+      "number": "18",
+      "level": 2,
+      "line": "External links"
+    }
+  ]
+}

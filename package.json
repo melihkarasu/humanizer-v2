@@ -1,7 +1,7 @@
 {
-  "name": "humanizer",
-  "version": "2.2.0",
-  "description": "OpenClaw AI Humanizer - detect and remove AI writing patterns. Scans text for 30 common signs of AI-generated writing with statistical analysis (burstiness, TTR, readability) and provides actionable suggestions to make it sound natural and human.",
+  "name": "humanizer-v2",
+  "version": "2.0.0",
+  "description": "Humanizer v2 - Up-to-date AI writing detector and humanizer synced with Wikipedia:Signs of AI writing (Core + CLI + zero-LLM MCP + Agent Skill + WP sync bot). Forked from brandonwise/humanizer.",
   "main": "src/analyzer.js",
   "bin": {
     "humanizer": "src/cli.js"
@@ -15,6 +15,7 @@
     "format": "prettier --write 'src/**/*.js' 'tests/**/*.js' 'mcp-server/**/*.js'",
     "format:check": "prettier --check 'src/**/*.js' 'tests/**/*.js' 'mcp-server/**/*.js'",
     "check": "npm run lint && npm run format:check && npm test",
+    "wp:check": "node scripts/check-wp-sync.js",
     "build": "echo 'No build step needed — pure Node.js'"
   },
   "keywords": [
@@ -31,11 +32,11 @@
     "flesch-kincaid",
     "ai-detection"
   ],
-  "author": "Brandon Wise",
+  "author": "Melih Karasu (forked from Brandon Wise's humanizer)",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/brandonwise/humanizer"
+    "url": "https://github.com/melihkarasu/humanizer-v2"
   },
   "devDependencies": {
     "@eslint/js": "^9.39.2",

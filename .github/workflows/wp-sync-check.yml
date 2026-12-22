@@ -1,0 +1,87 @@
+name: Wikipedia Signs of AI Writing Sync Check
+
+on:
+  schedule:
+    # Every Monday at 09:00 UTC
+    - cron: '0 9 * * 1'
+  workflow_dispatch:
+
+permissions:
+  issues: write
+  contents: read
+
+jobs:
+  check-wp-sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Check Wikipedia revision
+        id: wp
+        run: node scripts/check-wp-sync.js
+
+      - name: Open or update sync issue
+        if: steps.wp.outputs.changed == 'true'
+        uses: actions/github-script@v7
+        env:
+          OLD_REV: ${{ steps.wp.outputs.old_revid }}
+          NEW_REV: ${{ steps.wp.outputs.new_revid }}
+          NEW_TS: ${{ steps.wp.outputs.new_timestamp }}
+          DIFF_URL: ${{ steps.wp.outputs.diff_url }}
+          WP_COMMENT: ${{ steps.wp.outputs.comment }}
+        with:
+          script: |
+            const oldRev = process.env.OLD_REV;
+            const newRev = process.env.NEW_REV;
+            const newTs = process.env.NEW_TS;
+            const diffUrl = process.env.DIFF_URL;
+            const comment = (process.env.WP_COMMENT || '').trim() || '(no summary)';
+
+            const title = `WP:AISIGNS update detected (${oldRev} → ${newRev})`;
+            const body = [
+              'A new revision of **Wikipedia:Signs of AI writing** was detected.',
+              '',
+              `- **Previous revid:** \`${oldRev}\``,
+              `- **Latest revid:** \`${newRev}\``,
+              `- **Timestamp:** ${newTs}`,
+              `- **Edit summary:** ${comment}`,
+              `- **Diff:** ${diffUrl}`,
+              '',
+              '### Next steps',
+              '1. Review the Wikipedia diff above for new or retired/historical AI writing indicators.',
+              '2. Update `src/patterns.js`, `src/vocabulary.js`, and `SKILL.md` if needed.',
+              '3. Refresh `src/wp-sync-meta.json` and run `npm test`.',
+            ].join('\n');
+
+            const existing = await github.rest.issues.listForRepo({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              state: 'open',
+              labels: 'wp-sync',
+            });
+
+            if (existing.data.length > 0) {
+              const issue = existing.data[0];
+              await github.rest.issues.createComment({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: issue.number,
+                body,
+              });
+              console.log(`Updated existing wp-sync issue #${issue.number}`);
+            } else {
+              await github.rest.issues.create({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                title,
+                body,
+                labels: ['wp-sync'],
+              });
+              console.log(`Created new wp-sync issue: ${title}`);
+            }
